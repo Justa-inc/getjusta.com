@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Justa AI Legal Systems</title>
+<meta name="claude:search" content="Bilingual one-page company website for Justa, a legal technology company. It opens on a sunlit wall of patterned concrete blocks whose shadows move with the pointer, then covers privacy, privilege and compliance, where the product stands, the founder and an email contact. Wine red and rose, in English and Spanish.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Justa builds the technology that makes AI usable and secure for litigation and fiduciary work. Privacy, privilege and compliance as a service.">
+<meta name="theme-color" content="#2b0811">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Justa">
+<meta property="og:description" content="Defining how legal and professional work gets done in the age of AI.">
+<meta property="og:url" content="https://getjusta.com/">
+<meta property="og:image" content="https://getjusta.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/rufina.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Rufina;src:url(fonts/rufina.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Rufina;src:url(fonts/rufina-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--night:#23060d;--wine:#4a0c1b;--rose:#b3203f;--glow:#ffb9a3;--pale:#ffe6dd;--white:#fff;--ink:#23060d;--soft:#6d3f49;
+  --pad:max(5vw,20px);--show:Rufina,"Bodoni MT",Didot,Georgia,serif;--read:Archivo,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.55 var(--read);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+h1,h2,h3,.show{font-family:var(--show);font-weight:400;line-height:1.06;letter-spacing:-.012em;text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--glow);outline-offset:4px;border-radius:2px}
+section{padding:clamp(72px,10vw,150px) var(--pad)}
+.in{max-width:1240px;margin:0 auto}
+[lang=es]:not(html){display:none}
+html[lang=es] [lang=es]{display:revert}
+html[lang=es] [lang=en]:not(html){display:none}
+
+/* top bar */
+header{position:absolute;inset:0 0 auto;z-index:5;color:var(--white);padding:18px var(--pad)}
+header .in{display:flex;align-items:center;gap:12px;max-width:none}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto;font:400 29px/1 var(--show);text-decoration:none;min-height:44px}
+.brand svg{width:30px;height:30px;display:block}
+header nav{display:flex;gap:26px;background:var(--night);border-radius:99px;padding:0 26px}
+header nav a{text-decoration:none;font-size:16px;line-height:24px;padding:11px 0;white-space:nowrap}
+header nav a:hover{text-decoration:underline}
+.tongue{display:flex;flex:none;background:var(--night);border-radius:99px;padding:4px}
+.tongue button{appearance:none;border:0;margin:0;padding:0;background:none;color:inherit;font:inherit;box-sizing:border-box;cursor:pointer;width:44px;height:38px;border-radius:99px;text-align:center;font-size:15px}
+.tongue button[aria-pressed=true]{background:var(--white);color:var(--night);font-weight:600}
+.tongue button:focus-visible{outline:3px solid var(--glow);outline-offset:-3px}
+
+/* the story. Without script, or with motion off, each part is a page with its own picture */
+.story{background:var(--wine);color:var(--white);position:relative}
+.ch{position:relative;padding:0;min-height:max(100vh,640px);display:grid;align-items:center;overflow:hidden}
+.still,.still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#light,.stop{display:none}
+.say{position:relative;margin-left:var(--pad);width:min(39vw - var(--pad),500px)}
+.say h1{font-size:clamp(36px,3.75vw,60px)}
+.say h2{font-size:clamp(34px,3.6vw,58px)}
+.say p{margin-top:22px;font-size:clamp(17px,1.32vw,20px);line-height:1.5;color:var(--pale)}
+.say dl{margin-top:24px;border-top:1px solid rgba(255,230,221,.4);max-width:27em}
+.say dl div{padding:11px 0;border-bottom:1px solid rgba(255,230,221,.4)}
+.say dt{font-weight:650}
+.say dd{color:var(--pale)}
+html:not(.live) .cue{display:none!important}
+.btn{appearance:none;border:0;margin:0;padding:0;background:none;color:inherit;font:inherit;box-sizing:border-box;cursor:pointer;min-height:52px;min-width:150px;padding:13px 28px;margin-top:28px;text-align:center;border-radius:99px;background:var(--white);color:var(--night);font-weight:600;font-size:17px;transition:background .2s}
+.btn:hover{background:var(--glow)}
+.btn:focus-visible{outline:3px solid var(--glow);outline-offset:4px}
+#sign-it{display:none}
+.live .story{height:calc(var(--n,7)*125vh)}
+.live .ch[data-id=sign]{background:linear-gradient(90deg,rgba(74,12,27,.85),rgba(74,12,27,.6) 30%,rgba(74,12,27,0) 58%)}
+.live .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.live #light{display:block;position:absolute;inset:0;width:100%;height:100%}
+.live .stop{display:block;position:absolute;left:0;top:calc(var(--i)*(100% - 100vh)/6)}
+.live .ch{position:absolute;inset:0;min-height:0;background:linear-gradient(90deg,rgba(74,12,27,.5),rgba(74,12,27,.24) 34%,rgba(74,12,27,0) 46%);visibility:hidden;opacity:0;transition:opacity .45s,visibility 0s .45s}
+.live .ch.on{visibility:visible;opacity:1;transition:opacity .6s .1s,visibility 0s}
+.live .ch .say{transform:translateY(14px);transition:transform .7s .05s cubic-bezier(.2,.7,.2,1)}
+.live .ch.on .say{transform:none}
+.live .still{display:none}
+.live .say .cue{font-size:16px;color:var(--white)}
+.live #sign-it{display:inline-block}
+
+/* the work */
+.work{background:var(--pale)}
+.work h2,.now h2,.who h2{font-size:clamp(34px,4.4vw,64px)}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,6vw,96px);align-items:end}
+.top p{font-size:18px}
+.kinds{margin-top:clamp(40px,5vw,72px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.kinds div{background:var(--rose);color:var(--white);padding:clamp(24px,3.4vw,52px);min-height:240px}
+.kinds div+div{background:var(--wine)}
+.kinds h3{font-size:clamp(30px,3.1vw,46px);margin-bottom:14px}
+.kinds p{font-size:18px;max-width:27em}
+.fine{margin-top:34px;font-size:16px;max-width:50em;color:var(--soft)}
+
+/* where it stands */
+.now{background:var(--white)}
+.road{list-style:none;display:grid;grid-template-columns:1.5fr 1fr 1fr;margin-top:clamp(40px,5vw,72px)}
+.road li{padding:clamp(22px,2.6vw,38px);min-height:230px;background:var(--pale)}
+.road li:first-child{background:var(--wine);color:var(--white)}
+.road li:nth-child(2){background:#ffcfc0}
+.road h3{font-size:clamp(26px,2.4vw,36px);margin:8px 0 12px}
+.road p{font-size:16px;max-width:27em}
+
+/* region */
+.home{background:var(--night);color:var(--white)}
+.home h2{font-size:clamp(38px,6.3vw,96px);max-width:12.5em}
+.home h2+h2{color:var(--glow);margin-top:.36em}
+.home .pair p{color:var(--pale);font-size:clamp(18px,1.5vw,21px);max-width:34em}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,96px);margin-top:clamp(44px,6vw,88px)}
+
+/* founder */
+.who{background:var(--pale)}
+.who .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(36px,6vw,100px);align-items:end}
+.who blockquote{font:400 clamp(27px,3.1vw,46px)/1.2 var(--show);letter-spacing:-.01em}
+.who h2{font-size:clamp(34px,3.2vw,46px)}
+.who .fi{margin-top:20px;padding-top:16px;border-top:1px solid #e3b7aa;font-weight:600}
+.who .role{font-weight:600;margin:6px 0 18px}
+
+/* close */
+.end{position:relative;color:var(--white);background:var(--wine) url(img/dusk.jpg) 60% 50%/cover;padding-block:clamp(110px,15vw,220px)}
+.end .card{background:var(--night);padding:clamp(28px,4.6vw,68px);max-width:700px}
+.end h2{font-size:clamp(36px,4.6vw,66px)}
+.end p{margin:20px 0 28px;color:var(--pale);font-size:18px}
+.mail{font:400 clamp(24px,3vw,40px)/1.2 var(--show);overflow-wrap:anywhere}
+footer{background:var(--night);color:var(--pale);padding:38px var(--pad) 46px;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
+footer p{max-width:44em;flex:0 1 auto}
+@media(max-width:860px){footer .in{display:block}footer p+p{margin-top:12px}}
+
+@media(max-width:1099px),(max-aspect-ratio:1/1){
+  .ch{align-items:start;min-height:max(100vh,760px)}
+  .say{width:auto;margin:0 var(--pad);max-width:600px;padding-top:clamp(84px,12vh,120px)}
+  .say h1,.say h2{font-size:clamp(31px,min(6.6vw,5vh),56px)}
+  .say p{margin-top:14px;font-size:clamp(16px,min(2.4vw,2.3vh),20px);line-height:1.42}
+  .say dl{margin-top:14px}
+  .say dl div{padding:7px 0;font-size:16px;line-height:1.38}
+  .btn{margin-top:18px}
+  .live .ch,.live .ch[data-id=sign]{background:linear-gradient(180deg,rgba(74,12,27,.55),rgba(74,12,27,.45) 40%,rgba(74,12,27,0) 62%)}
+}
+@media(max-width:860px){
+  header nav{display:none}
+  .pair,.top,.who .in,.kinds,.road{grid-template-columns:minmax(0,1fr)}
+  .road li,.kinds div{min-height:0}
+}
+@media(max-height:560px) and (min-width:700px){.say{width:46vw}.say dl{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header><div class="in">
+  <a class="brand" href="#top" aria-label="Justa"><!--LOGO-->Justa<!--/LOGO--></a>
+  <nav aria-label="Page">
+    <a href="#protects"><span lang="en">What it protects</span><span lang="es">Qué protege</span></a>
+    <a href="#work"><span lang="en">The work</span><span lang="es">El trabajo</span></a>
+    <a href="#now"><span lang="en">Where it stands</span><span lang="es">En qué punto está</span></a>
+    <a href="#founder"><span lang="en">Founder</span><span lang="es">Fundador</span></a>
+  </nav>
+  <div class="tongue" role="group" aria-label="Language / Idioma">
+    <button type="button" id="to-en" aria-pressed="true" aria-label="English">EN</button><button type="button" id="to-es" aria-pressed="false" aria-label="Español">ES</button>
+  </div>
+</div></header>
+
+<main>
+<div class="story" id="story">
+  <div class="stage" id="stage">
+    <canvas id="light" aria-hidden="true"></canvas>
+    <section class="ch" data-id="top">
+      <picture class="still"><source media="(max-width:1099px),(max-aspect-ratio:1/1)" srcset="img/tall0.jpg"><img src="img/wide0.jpg" alt="Late sun comes through a wall of patterned concrete blocks into a deep red room, onto one sheet of paper." width="2000" height="1200" fetchpriority="high"></picture>
+      <div class="say">
+      <h1 lang="en">Defining how legal and professional work gets done in the age of AI</h1>
+      <h1 lang="es">Definimos cómo se ejerce el trabajo legal y profesional en la era de la IA</h1>
+      <p lang="en">Justa builds the technology that makes AI usable and secure for litigation and fiduciary work.</p>
+      <p lang="es">Justa crea la tecnología que hace que la IA sea útil y segura en litigios y en servicios fiduciarios.</p>
+      <p class="cue" lang="en">Scroll to follow one sheet of paper.</p>
+      <p class="cue" lang="es">Desplácese y siga una hoja de papel.</p>
+      </div>
+    </section>
+    <section class="ch" data-id="question">
+      <picture class="still"><source media="(max-width:1099px),(max-aspect-ratio:1/1)" srcset="img/tall1.jpg"><img src="img/wide1.jpg" alt="The wall is gone. Harsh light fills the room and the sheet of paper lies in the open." width="2000" height="1200" loading="lazy"></picture>
+      <div class="say">
+      <h2 lang="en">Someone has just told their lawyer the truth. It is on that page.</h2>
+      <h2 lang="es">Alguien acaba de contarle la verdad a su abogado. Está en esa hoja.</h2>
+      <p lang="en">The machine can write the document. The difficult question is whether the machine should have seen the document in the first place.</p>
+      <p lang="es">La máquina puede redactar el documento. Lo difícil es saber si la máquina debió haberlo visto.</p>
+      </div>
+    </section>
+    <section class="ch" data-id="protects">
+      <picture class="still"><source media="(max-width:1099px),(max-aspect-ratio:1/1)" srcset="img/tall2.jpg"><img src="img/wide2.jpg" alt="The wall goes back up, block by block." width="2000" height="1200" loading="lazy"></picture>
+      <div class="say">
+      <h2 lang="en">So we are building a wall that lets the light in.</h2>
+      <h2 lang="es">Por eso construimos un muro que deja pasar la luz.</h2>
+      <p lang="en">Houses across our region have walls like this one. The room gets the sun, and the street doesn’t get the room.</p>
+      <p lang="es">En nuestra región muchas casas tienen muros así. A la sala entra el sol, y la calle no entra a la sala.</p>
+      <p lang="en">We call it privacy and privilege as a service. The firm gets the help of AI, and the client’s confidence stays inside.</p>
+      <p lang="es">Lo llamamos privacidad y secreto profesional como servicio. La firma recibe la ayuda de la IA, y la confianza del cliente se queda adentro.</p>
+      </div>
+    </section>
+    <section class="ch" data-id="privacy">
+      <picture class="still"><source media="(max-width:1099px),(max-aspect-ratio:1/1)" srcset="img/tall3.jpg"><img src="img/wide3.jpg" alt="The finished wall throws patterned shade over the paper." width="2000" height="1200" loading="lazy"></picture>
+      <div class="say">
+      <h2 lang="en">Privacy</h2>
+      <h2 lang="es">Privacidad</h2>
+      <p lang="en">Protects what the client handed over. Their information is there for the job they asked for, and for nothing else.</p>
+      <p lang="es">Protege lo que el cliente entregó. Su información está para el trabajo que pidió, y para nada más.</p>
+      <dl lang="en"><div><dt>For the firm</dt><dd>An honest answer when a client asks what happened to their papers.</dd></div><div><dt>For the client</dt><dd>Papers that stay theirs.</dd></div></dl>
+      <dl lang="es"><div><dt>Para la firma</dt><dd>Una respuesta honesta cuando el cliente pregunta qué pasó con sus papeles.</dd></div><div><dt>Para el cliente</dt><dd>Papeles que siguen siendo suyos.</dd></div></dl>
+      </div>
+    </section>
+    <section class="ch" data-id="privilege">
+      <picture class="still"><source media="(max-width:1099px),(max-aspect-ratio:1/1)" srcset="img/tall4.jpg"><img src="img/wide4.jpg" alt="The blocks now form petals, two curves meeting." width="2000" height="1200" loading="lazy"></picture>
+      <div class="say">
+      <h2 lang="en">Privilege</h2>
+      <h2 lang="es">Secreto profesional</h2>
+      <p lang="en">Protects the confidence between client and lawyer. The work stays under the lawyer’s direction, whether or not AI helped with it.</p>
+      <p lang="es">Protege la confidencia entre cliente y abogado. El trabajo sigue bajo la dirección del abogado, haya ayudado o no la IA.</p>
+      <dl lang="en"><div><dt>For the firm</dt><dd>AI on a contested matter, with the lawyer still in charge of it.</dd></div><div><dt>For the client</dt><dd>The freedom to tell their lawyer everything.</dd></div></dl>
+      <dl lang="es"><div><dt>Para la firma</dt><dd>IA en un asunto en disputa, con el abogado siempre al mando.</dd></div><div><dt>Para el cliente</dt><dd>La libertad de contarle todo a su abogado.</dd></div></dl>
+      </div>
+    </section>
+    <section class="ch" data-id="compliance">
+      <picture class="still"><source media="(max-width:1099px),(max-aspect-ratio:1/1)" srcset="img/tall5.jpg"><img src="img/wide5.jpg" alt="The blocks now form a strict grid, and the sun has moved to the other side." width="2000" height="1200" loading="lazy"></picture>
+      <div class="say">
+      <h2 lang="en">Compliance</h2>
+      <h2 lang="es">Cumplimiento</h2>
+      <p lang="en">Protects the firm’s good standing. One AI-powered compliance program, designed to work under any country’s rules.</p>
+      <p lang="es">Protege el buen nombre de la firma. Un solo programa de cumplimiento con IA, diseñado para funcionar bajo las normas de cualquier país.</p>
+      <dl lang="en"><div><dt>For the firm</dt><dd>One way of working, even when its clients live in several countries.</dd></div><div><dt>For the client</dt><dd>The same care wherever their affairs are.</dd></div></dl>
+      <dl lang="es"><div><dt>Para la firma</dt><dd>Una sola forma de trabajar, aunque sus clientes vivan en varios países.</dd></div><div><dt>Para el cliente</dt><dd>El mismo cuidado, estén donde estén sus asuntos.</dd></div></dl>
+      </div>
+    </section>
+    <section class="ch" data-id="sign">
+      <picture class="still"><source media="(max-width:1099px),(max-aspect-ratio:1/1)" srcset="img/tall6.jpg"><img src="img/wide6.jpg" alt="The paper up close, signed, with a red wax seal." width="2000" height="1200" loading="lazy"></picture>
+      <div class="say">
+      <h2 lang="en">AI prepares it. A licensed person signs it.</h2>
+      <h2 lang="es">La IA lo prepara. Lo firma un profesional con licencia.</h2>
+      <p lang="en">The paperwork is ready. The decision belongs to the person who carries the liability.</p>
+      <p lang="es">El papeleo está listo. La decisión es de quien asume la responsabilidad.</p>
+      <button class="btn" id="sign-it" type="button" aria-pressed="false"><span lang="en">Sign it</span><span lang="es">Firmar</span></button>
+      </div>
+    </section>
+  </div>
+  <i class="stop" id="top" style="--i:0"></i>
+  <i class="stop" id="question" style="--i:1"></i>
+  <i class="stop" id="protects" style="--i:2"></i>
+  <i class="stop" id="privacy" style="--i:3"></i>
+  <i class="stop" id="privilege" style="--i:4"></i>
+  <i class="stop" id="compliance" style="--i:5"></i>
+  <i class="stop" id="sign" style="--i:6"></i>
+</div>
+
+<section class="work" id="work"><div class="in">
+  <div class="top">
+    <h2 lang="en">Built for the two kinds of file nobody wants to lose control of</h2>
+    <h2 lang="es">Hecha para los dos tipos de expediente que nadie quiere perder de vista</h2>
+    <p lang="en">Justa is for licensed professionals and licensed firms. It gets the paperwork ready, and the person who answers for it decides.</p>
+    <p lang="es">Justa es para profesionales y firmas con licencia. Deja listo el papeleo, y decide quien responde por él.</p>
+  </div>
+  <div class="kinds">
+    <div><h3><span lang="en">Litigation</span><span lang="es">Litigios</span></h3><p lang="en">Many parties, fixed deadlines, documents as evidence, and someone liable at the end.</p><p lang="es">Muchas partes, plazos fijos, documentos que son prueba y alguien que responde al final.</p></div>
+    <div><h3><span lang="en">Fiduciary work</span><span lang="es">Servicios fiduciarios</span></h3><p lang="en">Companies, trusts and families, often in three countries at once, and a regulator who can ask to see the file.</p><p lang="es">Empresas, fideicomisos y familias, a menudo en tres países a la vez, y un regulador que puede pedir el expediente.</p></div>
+  </div>
+  <p class="fine" lang="en">Whether something is privileged is for the law and the courts to decide. Justa is designed to help lawyers protect it, and no software can guarantee it.</p>
+  <p class="fine" lang="es">Si algo está amparado por el secreto profesional lo deciden la ley y los tribunales. Justa está diseñada para ayudar a los abogados a protegerlo, y ningún software puede garantizarlo.</p>
+</div></section>
+
+<section class="now" id="now"><div class="in">
+  <div class="top">
+    <h2 lang="en">We are testing it on a firm of our own.</h2>
+    <h2 lang="es">La estamos probando en una firma propia.</h2>
+    <p lang="en">Justa is a technology company. Its first test site is Atlas Caribbean, a corporate services firm in Trinidad and Tobago that our founder also owns. When a filing there is late, it is our name on it.</p>
+    <p lang="es">Justa es una empresa de tecnología. Su primer sitio de pruebas es Atlas Caribbean, una firma de servicios corporativos de Trinidad y Tobago que también pertenece a nuestro fundador. Si allí un trámite se atrasa, es nuestro nombre el que responde.</p>
+  </div>
+  <ol class="road">
+    <li><span lang="en">Now</span><span lang="es">Hoy</span><h3><span lang="en">In testing at Atlas</span><span lang="es">En pruebas en Atlas</span></h3><p lang="en">The working product is running on test files. No paid client work has gone through it yet.</p><p lang="es">El producto ya funciona con expedientes de prueba. Todavía no ha pasado por él ningún trabajo pagado de clientes.</p></li>
+    <li><span lang="en">Next</span><span lang="es">Después</span><h3><span lang="en">Real files</span><span lang="es">Expedientes reales</span></h3><p lang="en">Client work at Atlas, prepared on Justa and signed by the people who answer for it.</p><p lang="es">Trabajo de clientes en Atlas, preparado en Justa y firmado por quienes responden por él.</p></li>
+    <li><span lang="en">Then</span><span lang="es">Más adelante</span><h3><span lang="en">Other firms</span><span lang="es">Otras firmas</span></h3><p lang="en">Licensed law and fiduciary firms across the Caribbean, then Latin America.</p><p lang="es">Firmas legales y fiduciarias con licencia en el Caribe, y luego en América Latina.</p></li>
+  </ol>
+</div></section>
+
+<section class="home"><div class="in">
+  <h2 lang="en">We are starting where we live.</h2>
+  <h2 lang="es">Empezamos donde vivimos.</h2>
+  <h2 lang="en">We are building where we understand the problem.</h2>
+  <h2 lang="es">Construimos donde entendemos el problema.</h2>
+  <div class="pair">
+    <p lang="en">In this region a single family can have a company under common law, land under civil law, and advisers in two languages who have never spoken to each other. It is one of the hardest places to get this right.</p>
+    <p lang="es">En esta región, una misma familia puede tener una empresa bajo el derecho anglosajón, tierras bajo el derecho civil y asesores en dos idiomas que nunca han hablado entre sí. Es uno de los lugares más difíciles para hacerlo bien.</p>
+    <p lang="en">So the Caribbean and Latin America are our first markets and our home. If Justa works here, it can travel.</p>
+    <p lang="es">Por eso el Caribe y América Latina son nuestros primeros mercados y nuestra casa. Si Justa funciona aquí, puede viajar.</p>
+  </div>
+</div></section>
+
+<section class="who" id="founder"><div class="in">
+  <blockquote lang="en">“A legal matter is contract administration. Many parties, gated milestones, document evidence, liability, and an audit trail someone will eventually demand. Construction formalised that a century ago. Professional services never did.”</blockquote>
+  <blockquote lang="es">«Un asunto legal es administración de contratos. Muchas partes, etapas con aprobación, prueba documental, responsabilidad y un registro que alguien acabará pidiendo. La construcción lo formalizó hace un siglo. Los servicios profesionales nunca lo hicieron».</blockquote>
+  <div>
+    <h2>Gerard Llanos</h2>
+    <p class="role"><span lang="en">Founder and CEO</span><span lang="es">Fundador y director ejecutivo</span></p>
+    <p lang="en">Gerard is from Trinidad and Tobago. He managed contractors on high-rise construction, then spent years as an industrial relations, HR and safety consultant. He owns Atlas Caribbean and is a certified AI trainer. He built Justa because he runs the kind of firm that needs it.</p>
+    <p class="fi" lang="en">Founder Institute portfolio company</p>
+    <p lang="es">Gerard es de Trinidad y Tobago. Dirigió contratistas en obras de gran altura y después trabajó durante años como consultor en relaciones laborales, recursos humanos y seguridad. Es dueño de Atlas Caribbean y formador certificado en IA. Creó Justa porque dirige el tipo de firma que la necesita.</p>
+    <p class="fi" lang="es">Empresa del portafolio de Founder Institute</p>
+  </div>
+</div></section>
+
+<section class="end" id="contact"><div class="in"><div class="card">
+  <h2 lang="en">Ask us the uncomfortable questions.</h2>
+  <h2 lang="es">Háganos las preguntas incómodas.</h2>
+  <p lang="en">If you run a law firm or a fiduciary firm, or you back people who build for them, write to Gerard.</p>
+  <p lang="es">Si dirige una firma legal o fiduciaria, o respalda a quienes construyen para ellas, escríbale a Gerard.</p>
+  <a class="mail" href="mailto:gerard@getjusta.com">gerard@getjusta.com</a>
+</div></div></section>
+</main>
+
+<footer><div class="in">
+  <p>© 2026 JUSTA AI Legal Systems Inc.<span lang="en">, a Delaware corporation.</span><span lang="es">, sociedad constituida en Delaware.</span></p>
+  <p lang="en">Justa is a technology company. It is not a law firm and does not give legal advice. This page sets no cookies.</p>
+  <p lang="es">Justa es una empresa de tecnología. No es un bufete ni da asesoría legal. Esta página no usa cookies.</p>
+</div></footer>
+
+<script id="frag" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 uRes;      // canvas pixels
+uniform vec2 uSun;      // x: sideways angle, y: height of the sun
+uniform vec4 uOpen;     // left, right, bottom, top of the block screen, in metres
+uniform vec4 uCam;      // x, height, distance, zoom
+uniform vec4 uDesk;     // plinth x, z, show, view shift
+uniform float uSteps;
+uniform vec3 uWall;      // colour of the plaster
+uniform vec3 uStory;     // which block, how much of the wall is laid, seal on the paper
+out vec4 outColor;
+
+const float CELL = .74, DEPTH = .34;
+
+float hash(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
+float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
+
+// Three block patterns. > 0 where the block is open, < 0 where it is solid
+float rib(float k, vec2 c, float th){
+  float a = length(c-vec2(.5,-.5)), b = length(c-vec2(-.5,.5));
+  if (k < .5) return min(min(abs(a-.74), abs(b-.74)), abs(length(c-vec2(.5,.5))-.30)) - th;
+  if (k < 1.5) return min(abs(a-1.), abs(b-1.)) - th*1.15;
+  return min(abs(abs(c.x)+abs(c.y)-.5)*.707, abs(max(abs(c.x),abs(c.y))-.15)) - th*.9;
+}
+float block(vec2 p){
+  vec2 g = (p - uOpen.xz)/CELL, id = floor(g), c = fract(g)-.5;
+  // the wall goes up from the bottom, block by block
+  float laid = clamp(uStory.y*3.4 - id.y*.22 - hash(id+3.7)*.55, 0., 1.), d = 1.;
+  if (laid > 0.) {
+    vec2 m = mod(id, 2.);
+    if (m.x > .5) c.x = -c.x;
+    if (m.y > .5) c.y = -c.y;
+    float k = floor(uStory.x), f = uStory.x-k, th = mix(.022, .052, laid);
+    d = rib(k, c, th);
+    if (f > .001) d = mix(d, rib(k+1., c, th), f*f*(3.-2.*f));
+    d = min(d, .5 - mix(.022,.055,laid) - max(abs(c.x), abs(c.y)));
+  }
+  d *= CELL;
+  d = min(d, min(p.x-uOpen.x, uOpen.y-p.x));
+  d = min(d, min(p.y-uOpen.z, uOpen.w-p.y));
+  return d;
+}
+float open(vec2 p, float w){ return smoothstep(-w, w, block(p)); }
+
+float sunlight(vec3 p, vec3 s){
+  if (p.z < 0.) return 0.;
+  float t = -p.z/s.z, w = .006 + .014*t;
+  vec2 a = p.xy + s.xy*t, b = a - s.xy/s.z*DEPTH;
+  return open(a, w)*open(mix(a,b,.5), w)*open(b, w);
+}
+
+vec2 box(vec3 ro, vec3 rd, vec3 c, vec3 h, out vec3 n){
+  vec3 m = 1./rd, k = abs(m)*h, o = m*(ro-c);
+  vec3 t1 = -o-k, t2 = -o+k;
+  float tn = max(max(t1.x,t1.y),t1.z), tf = min(min(t2.x,t2.y),t2.z);
+  n = -sign(rd)*step(t1.yzx,t1.xyz)*step(t1.zxy,t1.xyz);
+  return (tn>tf || tf<0.) ? vec2(-1.) : vec2(tn,tf);
+}
+mat2 rot(float a){ float c=cos(a), s=sin(a); return mat2(c,-s,s,c); }
+
+const vec3 SUN = vec3(1.0,.62,.36);
+const vec3 HAZE = vec3(1.0,.42,.34);
+
+vec3 sky(vec2 q, vec3 rd, vec3 s){
+  float g = max(dot(rd, s), 0.);
+  return mix(vec3(1.0,.50,.30), vec3(.52,.70,.76), smoothstep(-.12,.42,rd.y)) * .80 + SUN*pow(g, 10.)*1.5 + SUN*pow(g, 160.)*9.;
+}
+
+void main(){
+  vec2 uv = (gl_FragCoord.xy - .5*uRes)/min(uRes.y, uRes.x*1.1);
+  vec3 s = normalize(vec3(uSun.x, uSun.y, -1.));
+  vec3 ro = vec3(uCam.x, uCam.y, uCam.z);
+  vec3 rd = normalize(vec3(uv.x, uv.y + uDesk.w, -uCam.w));
+
+  float tMax = 1e4; vec3 col = vec3(0.);
+  vec3 desk = vec3(uDesk.x, .47, uDesk.y), hs = vec3(.32,.47,.32);
+
+  float tw = -ro.z/rd.z;                 // wall
+  float tf = rd.y < 0. ? -ro.y/rd.y : 1e5; // floor
+  vec3 n; vec2 bx = uDesk.z > .5 ? box(ro, rd, desk, hs, n) : vec2(-1.);
+  // the sheet of paper
+  vec3 po = ro-vec3(desk.x, .952, desk.z), pd = rd;
+  po.xz = rot(.36)*po.xz; pd.xz = rot(.36)*pd.xz;
+  float tp = -po.y/pd.y; vec2 pq = po.xz + pd.xz*tp;
+  bool paper = uDesk.z > .5 && tp > 0. && abs(pq.x) < .215 && abs(pq.y) < .30;
+
+  if (paper) {
+    tMax = tp; vec3 p = ro + rd*tp;
+    float l = sunlight(p, s);
+    vec2 q = pq/vec2(.215,.30);
+    float ink = 0.;
+    float row = (q.y+.62)/.13; float r = fract(row), k = floor(row);
+    if (k>=0. && k<7. && abs(q.x)<.72) { float len = .25+.47*hash(vec2(k,3.)); if (k>5.5) len=-.1; ink = step(q.x, len)*step(abs(r-.5),.13)*.42; }
+    if (abs(q.y+.80)<.035 && q.x>-.72 && q.x<-.1) ink=.7;
+    col = vec3(.98,.95,.93)*(vec3(.36,.15,.20) + SUN*l*2.3 + vec3(.16,.08,.08));
+    col *= 1.-ink*.75;
+    float sd = length((pq-vec2(.105,.205))) - .046*uStory.z*(1.+.05*sin(atan(pq.y-.205,pq.x-.105)*9.));
+    if (uStory.z > .01) {
+      float ring = abs(length(pq-vec2(.105,.205))-.031*uStory.z)-.0022;
+      vec3 wax = vec3(.62,.03,.09)*(.30+l*2.6) + vec3(1.,.6,.5)*.22*smoothstep(.02,.0,abs(sd+.007))*l;
+      col = mix(col, col*.55, smoothstep(.012,0.,sd)*.6);
+      col = mix(col, wax*(ring<0.?1.5:1.), smoothstep(.0015,-.0015,sd));
+    }
+    float sg = abs(q.y-.66 - .045*sin(q.x*26.)*sin(q.x*7.+1.)) ;
+    if (q.x>-.70 && q.x<-.70+.75*uStory.z && sg<.012) col *= .25;
+    if (abs(q.y-.80)<.006 && q.x>-.72 && q.x<.1) col *= .6;
+  } else if (bx.x > 0. && bx.x < min(tw, tf)) {
+    tMax = bx.x; vec3 p = ro + rd*bx.x;
+    float l = sunlight(p + n*.002, s)*max(dot(n, s), 0.);
+    vec3 a = uWall*vec3(.95,1.35,1.25)*(1.+.08*noise(p.xy*26.+p.z*20.));
+    col = a*(vec3(.17,.05,.10)*(n.y>.5?2.1:n.z>.5?.75:.42) + SUN*l*3.2);
+    // paper's soft edge shadow on the plinth
+    if (n.y > .5) col *= 1.-.35*smoothstep(.05,0.,max(abs(pq.x)-.215,abs(pq.y)-.30));
+  } else if (tf < tw) {
+    tMax = tf; vec3 p = ro + rd*tf;
+    float l = sunlight(p, s);
+    vec3 nn; if (uDesk.z > .5) { vec2 sh = box(p+vec3(0,.002,0), s, desk, hs, nn); if (sh.y > 0.) l = 0.; }
+    float g = noise(p.xz*3.)*.6 + noise(p.xz*17.)*.4;
+    vec3 a = uWall*vec3(.75,1.,1.)*(.82+.32*g);
+    float ao = uDesk.z > .5 ? smoothstep(-.1,.7,length(max(abs(p.xz-desk.xz)-hs.xz,0.))) : 1.;
+    float amb = .10 + .25*exp(-p.z*.45);
+    col = a*(vec3(.80,.34,.42)*amb*mix(.35,1.,ao) + SUN*l*3.0);
+    // polished: the screen mirrored in the floor
+    float tr = p.z/abs(rd.z); vec2 q = vec2(p.x + rd.x*tr, -rd.y*tr);
+    float fr = .03+.42*pow(1.-abs(rd.y), 6.);
+    vec3 nr; vec3 rr = vec3(rd.x,-rd.y,rd.z);
+    float hit = -1.; if (uDesk.z > .5) { vec2 hb = box(p+vec3(0.,.001,0.), rr, desk, hs, nr); hit = hb.y > 0. ? 1. : -1.; }
+    float br = .05+.07*tr;
+    vec3 mir = mix(vec3(.10,.02,.05), vec3(1.0,.46,.38)*.75, open(q, br));
+    if (hit > 0.) mir = vec3(.05,.01,.03);
+    col += mir*fr*(.75+.35*g);
+  } else {
+    vec3 p = ro + rd*tw;
+    float d = block(p.xy);
+    float tex = noise(p.xy*5.)*.5 + noise(p.xy*23.)*.3 + noise(p.xy*71.)*.2;
+    vec3 a = uWall*(.90+.20*tex);
+    if (d < 0.) {
+      tMax = tw;
+      float glow = .16 + .62*exp(-p.y*.85);          // bounce from the lit floor
+      float side = smoothstep(uOpen.x-4.5, uOpen.x+1., p.x);
+      col = a*vec3(1.,.55,.60)*glow*mix(.34,1.,side);
+      col += a*SUN*.10*smoothstep(-.045,0.,d)*step(uOpen.x-.05,p.x); // worn light edge
+    } else {
+      // look through the block: walk its thickness
+      float st = DEPTH/14./abs(rd.z); float hitT = -1.;
+      for (int i=1;i<=14;i++){ if (block(ro.xy + rd.xy*(tw+st*float(i))) < 0.) {
+        float lo = tw+st*float(i-1), hi = tw+st*float(i);
+        for (int k=0;k<5;k++){ float mid=.5*(lo+hi); if (block(ro.xy+rd.xy*mid) < 0.) hi=mid; else lo=mid; }
+        hitT = hi; break; } }
+      if (hitT > 0.) {
+        vec3 q = ro + rd*hitT; tMax = hitT;
+        float e = .012; vec2 gr = vec2(block(q.xy+vec2(e,0.))-block(q.xy-vec2(e,0.)), block(q.xy+vec2(0.,e))-block(q.xy-vec2(0.,e)));
+        gr = normalize(gr+1e-5);
+        float depth = clamp(-q.z/DEPTH, 0., 1.);
+        // direct sun on the inside of the block
+        vec2 out2 = q.xy - s.xy/s.z*(DEPTH+q.z);
+        float l = max(dot(vec3(gr,0.), s), 0.)*open(out2,.02)*open(mix(q.xy,out2,.5),.02);
+        col = a*(vec3(1.,.62,.55)*(.35+1.15*depth) + SUN*l*4.2);
+      } else { tMax = tw+DEPTH; col = sky(p.xy, rd, s); }
+    }
+  }
+
+  // light hanging in the air
+  float tEnd = min(tMax, tw), T = 0., dt = tEnd/uSteps, j = hash(gl_FragCoord.xy*.7131+.37);
+  for (float i=0.; i<64.; i++){ if (i >= uSteps) break;
+    vec3 p = ro + rd*(i+j)*dt;
+    float t = -p.z/s.z; vec2 a = p.xy + s.xy*t;
+    T += open(a, .02+.02*t)*open(a - s.xy/s.z*DEPTH, .02+.02*t);
+  }
+  float ph = .55 + 1.1*pow(max(dot(rd, s), 0.), 5.);
+  col += HAZE*T*dt*.040*ph;
+
+  // tone, vignette, grain
+  col *= 1.05;
+  col = (col*(2.51*col+.03))/(col*(2.43*col+.59)+.14);
+  col = pow(clamp(col,0.,1.), vec3(1./2.05));
+  vec2 v = gl_FragCoord.xy/uRes - .5; col *= 1.-.45*dot(v,v);
+  col += (hash(gl_FragCoord.xy+.5)-.5)*.022;
+  outColor = vec4(col,1.);
+}
+</script>
+<script>
+{
+  const $ = id => document.getElementById(id), root = document.documentElement;
+
+  // English and Spanish: #es in the address opens the Spanish page
+  const speak = l => {
+    root.lang = l;
+    $('to-en').setAttribute('aria-pressed', l === 'en');
+    $('to-es').setAttribute('aria-pressed', l === 'es');
+  };
+  $('to-en').onclick = () => speak('en');
+  $('to-es').onclick = () => speak('es');
+  if (location.hash === '#es') speak('es');
+
+  // The story: one room, one sheet of paper. Scrolling moves the camera, the sun and the wall.
+  // If the device can't draw it well, the page falls back to a still picture for each part.
+  const COLOUR = [.56,.075,.15];
+  const KEYS = {"wide":[{"sun":[0.7,0.46],"open":[-0.1,9.52,0.35,6.27],"cam":[0.75,1.45,5.4,1.02],"desk":[2.35,1.75,1,-0.01],"story":[0,1,0]},
+    {"sun":[0.3,0.62],"open":[0.3,9.92,0.35,6.27],"cam":[1.1,1.55,4.9,1.02],"desk":[2.35,1.75,1,-0.05],"story":[0,0,0]},
+    {"sun":[0.52,0.48],"open":[0.3,9.92,0.35,6.27],"cam":[1.0,1.6,5.9,1.02],"desk":[2.35,1.75,1,0.02],"story":[0,0.46,0]},
+    {"sun":[0.62,0.44],"open":[0.3,9.92,0.35,6.27],"cam":[0.92,1.5,4.0,1.02],"desk":[2.35,1.75,1,0.02],"story":[0,1,0]},
+    {"sun":[0.1,0.5],"open":[0.3,9.92,0.35,6.27],"cam":[0.9,1.62,4.2,1.02],"desk":[2.35,1.55,1,-0.12],"story":[1,1,0]},
+    {"sun":[-0.55,0.4],"open":[0.3,9.92,0.35,6.27],"cam":[0.9,1.5,5.6,1.02],"desk":[2.35,1.75,1,0.0],"story":[2,1,0]},
+    {"sun":[0.42,0.46],"open":[0.3,9.92,0.35,6.27],"cam":[1.45,2.15,3.35,1.25],"desk":[2.12,1.55,1,-0.62],"story":[2,1,1]}],"tall":[{"sun":[0.46,0.5],"open":[-4.1,9.96,0.35,3.31],"cam":[1.5,1.62,5.7,1.0],"desk":[1.95,1.9,1,0.2],"story":[0,1,0]},
+    {"sun":[0.2,0.62],"open":[-4.1,9.96,0.35,3.31],"cam":[1.7,1.62,5.4,1.0],"desk":[1.95,1.9,1,0.2],"story":[0,0,0]},
+    {"sun":[0.4,0.5],"open":[-4.1,9.96,0.35,3.31],"cam":[1.6,1.62,5.9,1.0],"desk":[1.95,1.9,1,0.22],"story":[0,0.4,0]},
+    {"sun":[0.5,0.46],"open":[-4.1,9.96,0.35,3.31],"cam":[1.75,1.55,5.0,1.0],"desk":[1.95,1.9,1,0.24],"story":[0,1,0]},
+    {"sun":[0.05,0.5],"open":[-4.1,9.96,0.35,3.31],"cam":[1.85,1.62,5.0,1.0],"desk":[1.95,1.9,1,0.22],"story":[1,1,0]},
+    {"sun":[-0.5,0.42],"open":[-4.1,9.96,0.35,3.31],"cam":[1.6,1.6,5.6,1.0],"desk":[1.95,1.9,1,0.22],"story":[2,1,0]},
+    {"sun":[0.3,0.5],"open":[-4.1,9.96,0.35,3.31],"cam":[1.95,2.1,4.2,1.3],"desk":[1.95,1.9,1,0.05],"story":[2,1,1]}]};
+  const story = $('story'), cv = $('light'), parts = [...document.querySelectorAll('.ch')], n = parts.length;
+  const words = (en, es) => `<span lang="en">${en}</span><span lang="es">${es}</span>`;
+  const narrow = matchMedia('(max-width:1099px),(max-aspect-ratio:1/1)'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  let signed = 0, seal = 0;
+  $('sign-it').onclick = e => {
+    signed = 1 - signed;
+    e.currentTarget.setAttribute('aria-pressed', !!signed);
+    e.currentTarget.innerHTML = signed ? words('Signed. Take it back', 'Firmado. Deshacer') : words('Sign it', 'Firmar');
+  };
+
+  const start = () => {
+    const gl = cv.getContext('webgl2', {antialias:false, alpha:false, powerPreference:'high-performance'});
+    if (!gl) return;
+    const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(pr, s); };
+    const pr = gl.createProgram();
+    make(gl.VERTEX_SHADER, '#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0,1);}');
+    make(gl.FRAGMENT_SHADER, '#version 300 es\n' + $('frag').textContent.trim());
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(pr)); return; }
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'p');
+    gl.vertexAttribPointer(gl.getAttribLocation(pr, 'p'), 2, gl.FLOAT, false, 0, 0);
+    const U = {}; for (const k of ['Res','Sun','Open','Cam','Desk','Steps','Wall','Story']) U[k] = gl.getUniformLocation(pr, 'u'+k);
+
+    root.classList.add('live'); story.style.setProperty('--n', n);
+    let pixels = narrow.matches ? 420000 : 800000, seen = true, aim = [0,0], now = [0,0], pos = -1, last = 0, slow = 0, quick = 0, warm = 0, live = true, shown = -1;
+    const stop = () => { live = false; root.classList.remove('live'); };
+    const size = () => {
+      const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+      const k = Math.min(devicePixelRatio || 1, Math.sqrt(pixels/(w*h)));
+      fit();
+      cv.width = Math.round(w*k); cv.height = Math.round(h*k); gl.viewport(0, 0, cv.width, cv.height);
+    };
+    // on a phone the top of the wall sits just under the words, whatever their length
+    let lift = [];
+    const fit = () => {
+      const h = cv.clientHeight, u = Math.min(h, cv.clientWidth*1.1);
+      lift = parts.map((p, i) => {
+        const c = KEYS.tall[i].cam, say = p.querySelector('.say'), y = Math.min(Math.max(say.offsetTop + say.offsetHeight + 22, h*.40), h*.64);
+        // step back if the paper would fall off the bottom
+        const top = (KEYS.tall[i].open[3]-c[1])/c[2], need = c[3]*(top + (c[1]-.45)/(c[2]-1.9))*u;
+        const z = c[3]*Math.min(1, Math.max(.5, (h-y)/need));
+        return [z*top - (h/2-y)/u, z];
+      });
+    };
+    const mix = (a, b, f) => a.map((v, i) => v + (b[i]-v)*f), ease = f => f*f*(3-2*f);
+    const progress = () => {
+      const run = story.offsetHeight - innerHeight;
+      return Math.min(Math.max(-story.getBoundingClientRect().top/run, 0), 1)*(n-1);
+    };
+    const draw = t => {
+      const set = KEYS[narrow.matches ? 'tall' : 'wide'], i = Math.min(Math.floor(pos), n-2), f = ease(Math.min(Math.max((pos-i-.18)/.64, 0), 1));
+      const a = set[i], b = set[i+1], q = k => mix(a[k], b[k], f), sun = q('sun'), st = q('story'), d = q('desk');
+      const cam = q('cam');
+      if (narrow.matches) [d[3], cam[3]] = mix(lift[i], lift[i+1], f);
+      const drift = .5 + .5*Math.min(1, pos+.4);
+      gl.uniform2f(U.Res, cv.width, cv.height);
+      gl.uniform2f(U.Sun, sun[0] + .07*Math.sin(t/9000)*drift + now[0]*.26, sun[1] + .025*Math.sin(t/13000) + now[1]*.09);
+      gl.uniform4fv(U.Open, q('open')); gl.uniform4fv(U.Cam, cam); gl.uniform4fv(U.Desk, d);
+      gl.uniform3fv(U.Wall, COLOUR); gl.uniform3f(U.Story, st[0], st[1], seal);
+      gl.uniform1f(U.Steps, narrow.matches ? 18 : 26);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    const loop = t => {
+      if (!live) return;
+      requestAnimationFrame(loop);
+      if (!seen || document.hidden) { last = 0; return; }
+      const gap = t - last;
+      if (last && gap < 14) return;
+      const want = progress();
+      pos = pos < 0 ? want : pos + (want-pos)*Math.min(1, (last ? gap : 16)/110);
+      const on = Math.round(want);
+      if (on !== shown) { shown = on; parts.forEach((p, i) => p.classList.toggle('on', i === on)); }
+      if (last && ++warm > 10) {
+        if (gap > 45) { quick = 0; if (++slow > 6) { slow = 0; if (pixels > 130000) { pixels *= .6; size(); } else return stop(); } }
+        else { slow = Math.max(0, slow-.2); if (gap < 22 && ++quick > 90 && pixels < 1600000) { quick = 0; pixels *= 1.25; size(); } }
+      }
+      last = t;
+      seal += (signed-seal)*.14;
+      now[0] += (aim[0]-now[0])*.05; now[1] += (aim[1]-now[1])*.05;
+      draw(t);
+    };
+    addEventListener('pointermove', e => { if (e.pointerType === 'mouse') aim = [e.clientX/innerWidth*2-1, 1-e.clientY/innerHeight*2]; }, {passive:true});
+    const sizer = new ResizeObserver(() => { size(); if (pos >= 0) draw(performance.now()); }); sizer.observe(cv); size();
+    const tongue = new MutationObserver(fit); tongue.observe(root, {attributes:true, attributeFilter:['lang']});
+    document.fonts?.ready.then(fit);
+    const eye = new IntersectionObserver(e => { seen = e[0].isIntersecting; }); eye.observe(story);
+    cv.addEventListener('webglcontextlost', stop);
+    calm.addEventListener('change', () => { if (calm.matches) stop(); });
+    // arrows and Page keys land on the parts because each has its own stop
+    parts[0].classList.add('on');
+    if (location.hash.length > 1 && $(location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();
+    requestAnimationFrame(loop);
+  };
+  if (!calm.matches) start();
+
+}
+</script>
+</body>
+</html>
