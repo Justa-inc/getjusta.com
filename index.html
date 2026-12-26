@@ -74,7 +74,7 @@ html:not(.live) .cue{display:none!important}
 .live .ch.on{visibility:visible;opacity:1;transition:opacity .6s .1s,visibility 0s}
 .live .ch .say{transform:translateY(14px);transition:transform .7s .05s cubic-bezier(.2,.7,.2,1)}
 .live .ch.on .say{transform:none}
-.live .still{display:none}
+.live:not(.flat) .still,.flat #light,.live.flat #sign-it{display:none}
 .live .say .cue{font-size:16px;color:var(--white)}
 .live #sign-it{display:inline-block}
 
@@ -140,7 +140,7 @@ footer p{max-width:44em;flex:0 1 auto}
   .pair,.top,.who .in,.kinds,.road{grid-template-columns:minmax(0,1fr)}
   .road li,.kinds div{min-height:0}
 }
-@media(max-height:560px) and (min-width:700px){.say{width:46vw}.say dl{display:none}}
+@media(max-height:560px) and (min-width:700px){.say{width:calc(42vw - var(--pad))}.say h1{font-size:clamp(30px,3.3vw,46px)}.say h2{font-size:clamp(28px,3.1vw,44px)}.say dl{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
@@ -390,7 +390,7 @@ void main(){
   vec2 uv = (gl_FragCoord.xy - .5*uRes)/min(uRes.y, uRes.x*1.1);
   vec3 s = normalize(vec3(uSun.x, uSun.y, -1.));
   vec3 ro = vec3(uCam.x, uCam.y, uCam.z);
-  vec3 rd = normalize(vec3(uv.x, uv.y + uDesk.w, -uCam.w));
+  vec3 rd = normalize(vec3(uv.x + 1.7e-4, uv.y + uDesk.w, -uCam.w));
 
   float tMax = 1e4; vec3 col = vec3(0.);
   vec3 desk = vec3(uDesk.x, .47, uDesk.y), hs = vec3(.32,.47,.32);
@@ -556,8 +556,11 @@ void main(){
     const U = {}; for (const k of ['Res','Sun','Open','Cam','Desk','Steps','Wall','Story']) U[k] = gl.getUniformLocation(pr, 'u'+k);
 
     root.classList.add('live'); story.style.setProperty('--n', n);
-    let pixels = narrow.matches ? 420000 : 800000, seen = true, aim = [0,0], now = [0,0], pos = -1, last = 0, slow = 0, quick = 0, warm = 0, live = true, shown = -1;
-    const stop = () => { live = false; root.classList.remove('live'); };
+    let pixels = narrow.matches ? 420000 : 800000, aim = [0,0], now = [0,0], pos = -1, last = 0, slow = 0, quick = 0, warm = 0, live = true, shown = -1;
+    const stop = () => { live = false; root.classList.remove('live', 'flat'); };
+    // a slow device keeps the same page and scroll, with a still picture for each part
+    const turn = () => { const on = Math.round(progress()); if (on !== shown) { shown = on; parts.forEach((p, i) => p.classList.toggle('on', i === on)); } };
+    const flat = () => { if (!live) return; live = false; root.classList.add('flat'); addEventListener('scroll', turn, {passive:true}); turn(); };
     const size = () => {
       const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
       const k = Math.min(devicePixelRatio || 1, Math.sqrt(pixels/(w*h)));
@@ -597,15 +600,15 @@ void main(){
     const loop = t => {
       if (!live) return;
       requestAnimationFrame(loop);
-      if (!seen || document.hidden) { last = 0; return; }
+      const box = story.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > innerHeight || document.hidden) { last = 0; return; }
       const gap = t - last;
       if (last && gap < 14) return;
       const want = progress();
       pos = pos < 0 ? want : pos + (want-pos)*Math.min(1, (last ? gap : 16)/110);
-      const on = Math.round(want);
-      if (on !== shown) { shown = on; parts.forEach((p, i) => p.classList.toggle('on', i === on)); }
+      turn();
       if (last && ++warm > 10) {
-        if (gap > 45) { quick = 0; if (++slow > 6) { slow = 0; if (pixels > 130000) { pixels *= .6; size(); } else return stop(); } }
+        if (gap > 45) { quick = 0; if (++slow > 6) { slow = 0; if (pixels > 130000) { pixels *= .6; size(); } else return flat(); } }
         else { slow = Math.max(0, slow-.2); if (gap < 22 && ++quick > 90 && pixels < 1600000) { quick = 0; pixels *= 1.25; size(); } }
       }
       last = t;
@@ -617,8 +620,7 @@ void main(){
     const sizer = new ResizeObserver(() => { size(); if (pos >= 0) draw(performance.now()); }); sizer.observe(cv); size();
     const tongue = new MutationObserver(fit); tongue.observe(root, {attributes:true, attributeFilter:['lang']});
     document.fonts?.ready.then(fit);
-    const eye = new IntersectionObserver(e => { seen = e[0].isIntersecting; }); eye.observe(story);
-    cv.addEventListener('webglcontextlost', stop);
+    cv.addEventListener('webglcontextlost', flat);
     calm.addEventListener('change', () => { if (calm.matches) stop(); });
     // arrows and Page keys land on the parts because each has its own stop
     parts[0].classList.add('on');
