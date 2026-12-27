@@ -11,13 +11,16 @@
 <meta property="og:image" content="https://getjusta.com/img/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://getjusta.com/">
+<link rel="alternate" hreflang="en" href="https://getjusta.com/">
+<link rel="alternate" hreflang="es" href="https://getjusta.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://getjusta.com/">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M8 8h9v11a5 5 0 0 1-9 3' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='25' cy='23.5' r='3' fill='%237a00ff'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top wrap"><a class="mark" href="#top"><img src="img/logo.webp" width="888" height="384" alt="Justa"></a><nav aria-label="Page"><a href="#built">What we built</a><a href="#who">Who we are</a></nav></header>
+<header class="top wrap"><a class="mark" href="#top"><img src="img/logo.webp" width="888" height="384" alt="Justa"></a><nav aria-label="Page"><a href="#built">Product</a><a href="#who">About us</a><a class="lang" href="es/" hreflang="es" lang="es" aria-label="Español">ES</a></nav></header>
 
 <main id="top">
 <section class="hero"><div class="wrap">
@@ -27,7 +30,7 @@
   </div>
   <figure class="paper">
     <div class="eyes" role="group" aria-label="See the same paper as"><button type="button" data-see="covered" aria-pressed="true">Front desk sees</button><button type="button" data-see="whole" aria-pressed="false">Compliance sees</button></div>
-    <div class="sheet"><img class="covered" src="img/paper-covered.webp" width="1400" height="1002" alt="A made-up company certificate as the front desk sees it. The file number, date of birth, home address, email and tax number are covered."><img class="whole" src="img/paper-whole.webp" width="1400" height="1002" alt="" aria-hidden="true"></div>
+    <div class="sheet"><img class="covered" src="img/paper-covered.webp" width="1400" height="1002" alt="A made-up company certificate as the front desk sees it. The file number, date of birth, home address, email and tax number are covered."><img class="whole" src="img/paper-whole.webp" width="1400" height="1002" alt="" data-alt="The same made-up certificate as the compliance officer sees it, with nothing covered." aria-hidden="true"></div>
     <figcaption>One paper in our software, seen by two people. What is covered never reaches the first one’s screen.</figcaption>
   </figure>
 </div></section>
@@ -67,7 +70,7 @@
 <footer class="wrap"><img src="img/logo.webp" width="888" height="384" alt="" loading="lazy"><p><b>Justa AI Legal Systems Inc.</b>, a Delaware corporation<br>Founder Institute portfolio company<br>Justa is a technology company. It is not a law firm and does not give legal advice.</p></footer>
 <script>
 const paper = document.querySelector(".paper"), eyes = [...paper.querySelectorAll("button")], covered = paper.querySelector(".covered"), whole = paper.querySelector(".whole");
-const words = { covered: covered.alt, whole: "The same made-up certificate as the compliance officer sees it, with nothing covered." };
+const words = { covered: covered.alt, whole: whole.dataset.alt };
 for (const b of eyes) b.addEventListener("click", () => { const on = b.dataset.see === "whole"; paper.classList.toggle("open", on); for (const e of eyes) e.setAttribute("aria-pressed", String(e === b)); covered.alt = on ? "" : words.covered; whole.alt = on ? words.whole : ""; covered.toggleAttribute("aria-hidden", on); whole.toggleAttribute("aria-hidden", !on); });
 </script>
 </body>

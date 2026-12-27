@@ -11,7 +11,8 @@ h1{font-size:clamp(38px,4.9vw,68px);line-height:1.02;text-wrap:pretty}h2{font-si
 .dot{color:var(--purple)}a{color:inherit}:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
 
 .top{position:absolute;inset-inline:0;z-index:1;display:flex;align-items:center;justify-content:space-between;min-height:108px}
-.mark img{width:172px}nav{display:flex;gap:clamp(6px,2vw,28px);color:var(--white)}nav a{padding:12px 6px;font-weight:600;font-size:16px;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+.mark img{width:172px}nav{display:flex;gap:clamp(6px,2vw,28px);color:var(--white)}nav a{white-space:nowrap;padding:12px 6px;font-weight:600;font-size:16px;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+.lang{letter-spacing:.04em}
 .top :focus-visible{outline-color:currentColor}
 
 .hero{padding-top:clamp(136px,13vw,176px);overflow:hidden}
@@ -48,5 +49,6 @@ footer p{max-width:52ch}.where a{font-weight:700;text-underline-offset:.25em}
   .hero .wrap{padding-inline-end:0}.say,.paper figcaption{padding-inline-end:var(--edge)}.sheet{border-radius:0}.sheet img{width:118%;max-width:none}
   .phone,.who{grid-template-columns:minmax(0,1fr)}.who img{width:180px}
 }
-@media (max-width:560px){.wide img{height:340px;object-fit:cover;object-position:left top}footer{align-items:flex-start;flex-direction:column}nav a{font-size:15px}}
+@media (max-width:560px){.wide img{height:340px;object-fit:cover;object-position:left top}footer{align-items:flex-start;flex-direction:column}nav{gap:2px}nav a{font-size:15px;padding-inline:5px}}
+@media (max-width:400px){.mark img{width:112px}nav a{font-size:14px;padding-inline:4px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.whole{transition:none}}
