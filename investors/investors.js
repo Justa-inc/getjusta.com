@@ -85,12 +85,25 @@ act.addEventListener("click", (e) => {
 act.addEventListener("keydown", (e) => { if (e.key === " ") { e.preventDefault(); act.click(); } });
 sit("desk"); saw();
 
+/* The instruction: read back, completed, agreed, then sealed */
+const yes = $("#yes"), held = $("#kept"), picks = $$("#picks button"); let much = "";
+for (const b of picks) b.addEventListener("click", () => { much = b.dataset.much; for (const x of picks) x.setAttribute("aria-pressed", String(x === b)); $("#much").textContent = much; yes.disabled = false; held.textContent = "Now it’s complete. It still waits for your yes."; });
+yes.addEventListener("click", async () => {
+  const words = `Pay Santa Clara School ${much} from the Marlow Trust by 14 January 2027`;
+  yes.disabled = true; yes.textContent = "You said yes"; $("#picks").hidden = true;
+  held.textContent = `Kept with your voice note at ${new Date().toLocaleTimeString("en-GB")}. Seal ${(await seal(START, "", words)).slice(0, 8)}. Now the work can start.`;
+  log(`Gave an instruction: pay the school ${much}`);
+});
+
+/* Stages opened by hand */
+for (const d of $$(".stages summary")) d.addEventListener("click", () => { if (!d.parentElement.open) log(`Opened a stage: ${$("b", d).textContent.toLowerCase()}`); });
+
 /* What was read, once each */
 const seen = new IntersectionObserver((all) => { for (const x of all) if (x.isIntersecting) { log(x.target.dataset.log); seen.unobserve(x.target); } }, { rootMargin: "-45% 0px -45% 0px" });
 for (const s of $$("[data-log]")) seen.observe(s);
 
-/* 1,566 dots, 100 firms each */
-const dots = $("#dots"), ALL = 1566, SMALL = 1492;
+/* 1,370 dots, 1,000 lawyers each */
+const dots = $("#dots"), ALL = 1370, SMALL = 986;
 let shown = calm ? 1 : 0;
 function draw() {
   const wide = dots.clientWidth, across = wide < 620 ? 36 : 58, step = wide / across, r = step * .34, high = Math.ceil(ALL / across) * step, x = Math.min(devicePixelRatio || 1, 2);
