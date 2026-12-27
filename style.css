@@ -49,6 +49,6 @@ footer p{max-width:52ch}.where a{font-weight:700;text-underline-offset:.25em}
   .hero .wrap{padding-inline-end:0}.say,.paper figcaption{padding-inline-end:var(--edge)}.sheet{border-radius:0}.sheet img{width:118%;max-width:none}
   .phone,.who{grid-template-columns:minmax(0,1fr)}.who img{width:180px}
 }
-@media (max-width:560px){.wide img{height:340px;object-fit:cover;object-position:left top}footer{align-items:flex-start;flex-direction:column}nav{gap:2px}nav a{font-size:15px;padding-inline:5px}}
+@media (max-width:560px){nav a[href="#built"]{display:none}.wide img{height:340px;object-fit:cover;object-position:left top}footer{align-items:flex-start;flex-direction:column}nav{gap:2px}nav a{font-size:15px;padding-inline:5px}}
 @media (max-width:400px){.mark img{width:112px}nav a{font-size:14px;padding-inline:4px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.whole{transition:none}}
